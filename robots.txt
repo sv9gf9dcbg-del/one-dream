@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sv9gf9dcbg-del.github.io/one-dream/sitemap.xml
