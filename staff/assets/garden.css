@@ -1,0 +1,143 @@
+:root { --garden-green: #145c3d; --garden-dark: #123f31; --garden-mint: #e9f2eb; --garden-stone: #f3f6f3; }
+.staff-lock { margin-left: auto; flex-shrink: 0; border: 1px solid rgb(197, 211, 199); background: rgb(255, 255, 255); color: rgb(52, 83, 67); border-radius: 7px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.staff-tabs { justify-content: flex-start !important; }
+body[data-doc-mode="garden"], body[data-doc-mode="login"] { background: rgb(240, 244, 241); color: rgb(25, 43, 34); }
+.garden-wrap { width: min(1160px, 100% - 46px); margin: 0px auto; }
+.garden-workspace { padding: 30px 0px 56px; min-height: calc(-160px + 100vh); }
+.garden-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+.garden-heading h1 { font-size: clamp(24px, 3.1vw, 40px); line-height: 1.25; margin: 4px 0px 0px; font-weight: 900; letter-spacing: -0.035em; }
+.garden-eyebrow { color: rgb(57, 118, 80); font-weight: 800; font-size: 13px; letter-spacing: 0.1em; margin: 0px; }
+.garden-top-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.garden-layout { display: grid; grid-template-columns: minmax(0px, 1fr) minmax(310px, 0.67fr); gap: 22px; align-items: start; }
+.g-editor { grid-area: 1 / 1; display: grid; gap: 16px; }
+.g-total-panel { grid-area: 1 / 2; position: sticky; top: 118px; padding: 26px; background: rgb(21, 78, 57); color: rgb(255, 255, 255); border-radius: 16px; box-shadow: rgba(22, 58, 35, 0.1) 0px 10px 24px; overflow: hidden; }
+.g-total-label { font-size: 15px; font-weight: 650; color: rgb(198, 228, 209); display: flex; justify-content: space-between; gap: 8px; align-items: center; margin: 0px; }
+.g-total-label span { font-size: 12px; font-weight: 750; padding: 5px 9px; border: 1px solid rgb(136, 177, 154); border-radius: 6px; white-space: nowrap; }
+.g-total { font-size: clamp(32px, 4.1vw, 57px); font-weight: 900; line-height: 1.3; letter-spacing: -0.04em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; margin-top: 10px; }
+.g-total-area { font-size: 15px; color: rgb(216, 233, 221); margin: 3px 0px 20px; }
+.g-breakdown { background: rgb(13, 62, 44); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.g-breakdown > div, .g-present-row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; line-height: 1.4; font-size: 14px; }
+.g-breakdown strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.g-breakdown .g-tax { border-top: 1px solid rgb(101, 145, 122); padding-top: 9px; margin-top: 4px; color: rgb(195, 223, 204); }
+.g-breakdown .g-subtotal { color: rgb(195, 223, 204); }
+.g-summary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 18px; }
+.g-summary-actions #g-line { grid-column: 1 / -1; }
+.g-btn { border: 1px solid transparent; border-radius: 8px; padding: 12px 16px; min-height: 44px; font-family: inherit; font-weight: 800; font-size: 14px; cursor: pointer; line-height: 1.25; white-space: normal; transition: background 0.15s; color: rgb(23, 62, 42); background: rgb(232, 241, 233); }
+.g-btn:hover { filter: brightness(0.97); }
+.g-btn:focus-visible, .g-options button:focus-visible, .g-toggle button:focus-visible, .g-presets button:focus-visible { outline: rgb(133, 186, 144) solid 3px; outline-offset: 2px; }
+.g-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.g-primary { background: var(--garden-green); color: rgb(255, 255, 255); }
+.g-white { background: rgb(255, 255, 255); color: rgb(23, 75, 50); }
+.g-outline-white { background: transparent; border-color: rgb(132, 177, 149); color: rgb(255, 255, 255); }
+.g-light { background: rgb(255, 255, 255); border-color: rgb(204, 217, 208); }
+.g-summary-note { color: rgb(255, 223, 185); font-size: 13px; line-height: 1.4; margin: 8px 0px 0px; min-height: 0px; }
+.g-summary-note:empty, .g-muted:empty { display: none; }
+.g-card { background: rgb(255, 255, 255); border: 1px solid rgb(223, 232, 223); border-radius: 15px; padding: 22px; margin: 0px; box-shadow: rgba(31, 64, 37, 0.027) 0px 3px 10px; }
+.g-card h2 { margin: 0px; font-size: 20px; font-weight: 850; line-height: 1.4; }
+.g-section-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 17px; }
+.g-section-title > span { color: rgb(94, 116, 103); font-size: 13px; }
+.g-area-entry { display: flex; gap: 10px; align-items: stretch; }
+.g-area-input { flex: 1 1 0%; display: flex; align-items: center; gap: 8px; padding: 12px 17px; border: 1px solid rgb(201, 218, 207); border-radius: 9px; background: rgb(245, 248, 245); min-width: 0px; }
+.g-area-input input { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: transparent; font-size: 31px; font-weight: 900; width: 100%; min-width: 0px; outline: none; color: rgb(23, 53, 37); text-align: left; padding: 3px 0px; }
+.g-area-input span { color: rgb(94, 114, 102); font-weight: 700; font-size: 16px; white-space: nowrap; }
+.g-toggle { display: flex; gap: 4px; padding: 5px; background: rgb(233, 240, 234); border: 1px solid rgb(216, 228, 218); border-radius: 9px; }
+.g-toggle button { border: 0px; background: transparent; color: rgb(73, 98, 83); font-weight: 800; font-size: 16px; min-width: 50px; padding: 9px; border-radius: 6px; cursor: pointer; }
+.g-toggle button[aria-pressed="true"] { background: rgb(29, 100, 65); color: rgb(255, 255, 255); }
+.g-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
+.g-presets button { min-width: 46px; min-height: 39px; border: 1px solid rgb(219, 228, 220); background: rgb(242, 246, 242); border-radius: 7px; color: rgb(52, 83, 69); font-size: 15px; font-weight: 750; cursor: pointer; }
+.g-presets button[aria-pressed="true"] { background: rgb(29, 100, 65); color: rgb(255, 255, 255); border-color: rgb(29, 100, 65); }
+.g-worklist { display: grid; gap: 10px; }
+.g-work { border: 1px solid rgb(217, 228, 218); background: rgb(247, 250, 247); border-radius: 10px; padding: 15px; }
+.g-work.is-off { background: rgb(245, 245, 245); border-color: rgb(238, 238, 238); }
+.g-work-head { display: flex; gap: 12px; align-items: center; cursor: pointer; min-height: 48px; }
+.g-work-head input { width: 24px; height: 24px; flex: 0 0 24px; accent-color: rgb(26, 105, 65); cursor: pointer; margin: 0px; }
+.g-work-name { min-width: 0px; flex: 1 1 0%; line-height: 1.35; }
+.g-work-name strong { display: block; font-size: 16px; }
+.g-work-name small { display: block; font-size: 12px; font-weight: 500; color: rgb(91, 113, 99); margin-top: 4px; line-height: 1.45; }
+.g-work-head > strong { white-space: nowrap; color: rgb(24, 70, 46); font-variant-numeric: tabular-nums; font-size: 17px; }
+.g-work.is-off .g-work-head > strong { color: rgb(132, 145, 135); }
+.g-options { display: flex; gap: 6px; flex-wrap: wrap; padding-left: 36px; margin-top: 13px; }
+.g-options button { min-height: 39px; border: 1px solid rgb(214, 227, 216); border-radius: 7px; background: rgb(255, 255, 255); color: rgb(56, 83, 68); padding: 8px 10px; font-size: 13px; font-weight: 750; cursor: pointer; flex: 1 1 0%; }
+.g-options button[aria-pressed="true"] { border-color: rgb(36, 106, 69); background: rgb(227, 240, 231); color: rgb(19, 83, 48); box-shadow: rgb(36, 106, 69) 0px 0px 0px 1px inset; }
+.g-options button:disabled { opacity: 0.6; cursor: not-allowed; }
+.g-input-grid { margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.g-input-grid label, .g-rate-fields label, .login-form label { display: flex; flex-direction: column; gap: 6px; color: rgb(55, 87, 69); font-size: 14px; font-weight: 750; min-width: 0px; }
+.g-input-grid input, .g-input-grid textarea, .g-rate-fields input, .g-dialog textarea, .login-form input { border: 1px solid rgb(201, 218, 207); border-radius: 8px; padding: 12px; background: rgb(246, 249, 246); color: rgb(28, 51, 38); width: 100%; min-width: 0px; font-family: inherit; font-size: 16px; outline-offset: 2px; }
+.g-number-field { display: flex; gap: 5px; align-items: center; background: rgb(246, 249, 246); border: 1px solid rgb(201, 218, 207); border-radius: 8px; padding-right: 10px; }
+.g-number-field input { border: 0px; font-size: 20px; font-weight: 850; }
+.g-full { grid-column: 1 / -1; }
+.g-muted { font-size: 13px; line-height: 1.5; color: rgb(96, 114, 102); margin: 13px 0px 0px; }
+.g-dialog { width: min(580px, 100% - 30px); max-height: calc(100dvh - 40px); padding: 22px; border: 0px; border-radius: 14px; background: rgb(255, 255, 255); color: rgb(27, 48, 35); box-shadow: rgba(16, 44, 34, 0.314) 0px 18px 60px; overflow: auto; }
+.g-dialog::backdrop { background: rgba(13, 33, 27, 0.69); }
+.g-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.g-dialog h2 { font-size: 21px; margin: 0px; line-height: 1.4; }
+.g-dialog .g-muted { margin: 8px 0px 15px; }
+.g-rate-fields { display: grid; gap: 12px; }
+.g-rate-fields label { display: grid; grid-template-columns: minmax(0px, 1fr) 118px; align-items: center; }
+.g-rate-fields input { font-weight: 800; text-align: right; }
+.g-dialog-actions { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+.g-dialog-actions > button { flex: 1 1 0%; }
+.g-dialog textarea { resize: vertical; line-height: 1.55; font-size: 15px; }
+.g-presentation { width: min(680px, 100% - 30px); }
+.g-presentation-total { background: rgb(232, 243, 235); padding: 18px; border-radius: 10px; margin: 10px 0px 18px; color: rgb(22, 79, 50); }
+.g-presentation-total strong { font-size: clamp(30px, 8vw, 48px); font-variant-numeric: tabular-nums; display: block; line-height: 1.25; }
+.g-present-row { border-bottom: 1px solid rgb(223, 231, 222); padding: 11px 0px; font-size: 16px; }
+.g-present-row strong { white-space: nowrap; }
+.g-present-area { color: rgb(59, 87, 69); font-size: 15px; margin: 4px 0px 0px; }
+.g-present-note { white-space: pre-wrap; overflow-wrap: anywhere; background: rgb(242, 245, 242); padding: 12px; border-radius: 7px; margin-top: 14px; font-size: 14px; }
+.login-workspace { min-height: calc(100dvh - 145px); display: grid; place-items: start center; padding: 45px 18px; background: rgb(238, 244, 239); }
+.login-card { width: min(450px, 100%); background: rgb(255, 255, 255); border: 1px solid rgb(215, 225, 217); border-radius: 16px; padding: 28px; box-shadow: rgba(22, 59, 35, 0.063) 0px 10px 35px; }
+.login-card h1 { font-size: 27px; margin: 7px 0px 10px; }
+.login-card > p { color: rgb(91, 112, 100); font-size: 14px; line-height: 1.55; }
+.login-form { display: grid; gap: 15px; margin-top: 22px; }
+.login-form input { font-size: 22px; letter-spacing: 0.2em; font-weight: 800; }
+.login-form button { width: 100%; min-height: 49px; }
+.login-reset { font-size: 13px; color: rgb(52, 91, 67); border: 0px; background: none; padding: 12px 0px; cursor: pointer; text-decoration: underline; }
+.login-status { color: rgb(174, 32, 42); font-size: 14px; min-height: 1.3em; margin: 0px; }
+.login-note { border-top: 1px solid rgb(220, 229, 222); padding-top: 15px; margin-top: 15px !important; font-size: 12px !important; }
+.login-back { display: block; text-align: center; padding: 10px; color: rgb(50, 99, 69); font-size: 14px; text-decoration: underline; }
+body[data-doc-mode="login"] .staff-tabs, body[data-doc-mode="login"] #staff-lock { display: none; }
+body[data-doc-mode="login"] .staff-header { position: static; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  .garden-wrap { width: min(640px, 100% - 26px); }
+  .garden-workspace { padding: 19px 0px 38px; }
+  .garden-heading { flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .garden-heading h1 { font-size: 25px; }
+  .garden-top-actions { margin-left: auto; }
+  .garden-layout { display: flex; flex-direction: column; gap: 14px; }
+  .g-total-panel { position: static; width: 100%; padding: 21px; }
+  .g-editor { width: 100%; gap: 14px; }
+  .g-total { font-size: 43px; }
+  .g-card { padding: 17px; }
+  .g-card h2 { font-size: 18px; }
+  .g-work { padding: 13px 11px; }
+  .g-work-head { gap: 10px; }
+  .g-work-head strong { font-size: 15px; }
+  .g-work-head > strong { font-size: 16px; }
+  .g-options { padding-left: 33px; }
+  .g-options button { font-size: 12px; padding: 9px 7px; }
+  .g-input-grid { gap: 12px; }
+  .g-summary-actions { gap: 7px; }
+  .staff-lock { font-size: 12px; padding: 6px 8px; }
+  .staff-tabs a { padding: 11px 10px; }
+}
+@media (max-width: 380px) {
+  .garden-heading h1 { font-size: 22px; }
+  .g-work-name strong { font-size: 14px; }
+  .g-work-head > strong { font-size: 14px; }
+  .g-work-head input { width: 21px; height: 21px; flex-basis: 21px; }
+  .g-work { padding: 12px 9px; }
+  .g-options { padding-left: 0px; }
+  .g-area-input { padding: 9px 11px; }
+  .g-toggle button { min-width: 40px; }
+  .g-input-grid { grid-template-columns: 1fr; }
+  .g-rate-fields label { grid-template-columns: 1fr 100px; }
+  .login-card { padding: 20px; }
+}
+.g-presentation::backdrop { background: rgb(25, 51, 40); }
+.g-presentation .g-dialog-head { border-bottom: 1px solid rgb(220, 229, 222); padding-bottom: 12px; }
+@media (max-width: 800px) {
+  .g-presentation { width: calc(100% - 18px); max-height: calc(100dvh - 18px); padding: 18px; }
+  .g-present-row { font-size: 14px; }
+}

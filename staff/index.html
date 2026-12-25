@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ロードサービス 見積書・請求書｜ONE DREAM 業務用書類</title>
+<link rel="stylesheet" href="/one-dream/assets/style.css">
+<link rel="stylesheet" href="/one-dream/staff/assets/staff.css">
+<link rel="icon" href="/one-dream/assets/road-logo.png">
+<link rel="stylesheet" href="/one-dream/staff/assets/garden.css">
+<script src="/one-dream/staff/assets/staff-gate.js"></script>
+</head>
+<body data-doc-mode="road">
+<header class="staff-header">
+  <div class="staff-head-inner">
+    <a class="staff-brand" href="/one-dream/staff/" aria-label="ONE DREAM 業務用ホーム"><span class="brand-wordmark"><img src="/one-dream/assets/road-logo.png" alt="ONE DREAM"></span></a>
+    <span class="staff-label">業務用書類</span>
+    <button type="button" class="staff-lock" id="staff-lock">ロック</button>
+  </div>
+  <nav class="staff-tabs" aria-label="書類作成メニュー">
+    <a href="/one-dream/staff/" aria-current="page">ロードサービス</a>
+    <a href="/one-dream/staff/garden/">草刈り・防草シート</a>
+    <a href="/one-dream/staff/other/">その他の見積り</a>
+    <a href="/one-dream/staff/purchase/">車両買取契約</a>
+  </nav>
+</header>
+<main class="doc-workspace">
+  <div class="wrap doc-shell">
+    <div class="doc-intro"><h1>ロードサービス 見積書・請求書</h1><p>依頼情報を入力し、距離・作業工数・加算料金から金額を自動計算します。</p></div>
+    <form id="doc-form" class="doc-editor">
+      <div class="doc-fields">
+        <section class="doc-card">
+          <div class="doc-card-heading"><h2>書類の種類</h2><span class="doc-company">ONE DREAM</span></div>
+          <div class="doc-types" role="group" aria-label="書類の種類"><label><input type="radio" name="doctype" value="quote" checked><span>見積書</span></label><label><input type="radio" name="doctype" value="invoice"><span>請求書</span></label></div>
+          <div class="doc-grid">
+            <label>書類番号<input id="doc-number" maxlength="40" required></label>
+            <label>発行日<input id="doc-date" type="date" required></label>
+            <label>お客様名・会社名 <span class="doc-required">必須</span><input id="doc-customer" maxlength="80" required placeholder="例：山田 太郎"></label>
+            <label>敬称<select id="doc-honorific"><option>様</option><option>御中</option><option value="">なし</option></select></label>
+            <label class="doc-wide">お客様住所（任意）<input id="doc-address" maxlength="120" placeholder="郵便番号・ご住所"></label>
+            <label class="doc-wide">件名・車両情報（任意）<input id="doc-subject" maxlength="100" placeholder="例：ロードサービス／宮城 300 あ 12-34"></label>
+            <label><span id="doc-work-label">作業日（必須）</span><input id="doc-workdate" type="date" required></label>
+            <label><span id="doc-due-label">お支払期限（作業日から7日後）</span><input id="doc-duedate" type="date" readonly></label>
+          </div>
+        </section>
+        <section class="doc-card road-fields">
+          <div class="doc-card-heading"><h2>ロードサービス作業情報</h2><span class="doc-caption">依頼日時で加算を判定</span></div>
+          <div class="doc-grid">
+            <label>依頼日時 <span class="doc-required">必須</span><input type="datetime-local" id="road-request" required></label>
+            <label>到着日時<input type="datetime-local" id="road-arrival"></label>
+            <label>作業完了日時<input type="datetime-local" id="road-finish"></label>
+            <label>保険会社名・依頼元<input id="road-insurance" maxlength="80" placeholder="保険会社名など"></label>
+            <label>お客様電話番号<input id="road-phone" type="tel" maxlength="30" placeholder="090-0000-0000"></label>
+            <label>車種・型式<input id="road-car" maxlength="80" placeholder="例：トヨタ プリウス"></label>
+            <label>車両登録番号<input id="road-plate" maxlength="35" placeholder="宮城 300 あ 12-34"></label>
+            <label>車台番号（任意）<input id="road-vin" maxlength="55"></label>
+            <label class="doc-wide">現場所在地<input id="road-location" maxlength="120"></label>
+            <label class="doc-wide">搬送先（任意）<input id="road-destination" maxlength="120"></label>
+          </div>
+          <fieldset class="road-work"><legend>作業内容（複数選択可）</legend><div class="road-checks">
+            <label><input type="checkbox" name="road-work" value="脱輪">脱輪</label><label><input type="checkbox" name="road-work" value="引き出し">引き出し</label><label><input type="checkbox" name="road-work" value="パンク修理">パンク修理</label><label><input type="checkbox" name="road-work" value="インロック">インロック</label><label><input type="checkbox" name="road-work" value="ジャンピング">ジャンピング</label><label><input type="checkbox" name="road-work" value="事故">事故</label><label><input type="checkbox" name="road-work" value="故障">故障</label><label><input type="checkbox" name="road-work" value="牽引">牽引</label><label><input type="checkbox" name="road-work" value="積込み">積込み</label><label><input type="checkbox" name="road-work" value="クレーン作業">クレーン作業</label>
+          </div><label class="road-other-label">その他作業内容<input id="road-workother" maxlength="80" placeholder="必要に応じて入力"></label></fieldset>
+        </section>
+        <section class="doc-card">
+          <div class="doc-card-heading"><h2>料金の自動計算</h2><span class="doc-caption">すべて税抜</span></div>
+          <div class="road-base"><span>基本料金</span><strong>¥20,000</strong></div>
+          <div class="doc-grid road-numbers">
+            <label>現場までの距離（km）<span class="doc-caption">1km × 300円</span><input id="road-scene" type="number" min="0" max="9999.99" step=".01" inputmode="decimal" value="0"></label>
+            <label>搬送距離（km）<span class="doc-caption">1km × 1,000円</span><input id="road-tow" type="number" min="0" max="9999.99" step=".01" inputmode="decimal" value="0"></label>
+            <label>作業工数（分）<span class="doc-caption">60分 × 12,000円</span><input id="road-minutes" type="number" min="0" max="99999" step="1" inputmode="numeric" value="0" readonly><span id="road-duration-note" class="doc-caption">到着・完了日時の入力で自動計算</span></label>
+            <label>工数計算方法<select id="road-duration-mode"><option value="auto">到着〜完了から自動計算</option><option value="manual">手動で入力</option></select></label>
+            <label>道路区分<select id="road-roadtype"><option value="general">一般道</option><option value="highway">高速道路（基本料金＋70%）</option></select></label>
+            <label id="road-toll-label" hidden>高速道路通行料金（円）<input id="road-toll" type="number" min="0" max="99999999" step="1" value="0" inputmode="numeric"><span class="doc-caption">実際の通行料金を入力</span></label>
+            <label id="road-toll-tax-label" hidden>通行料金の税区分<select id="road-tolltax"><option value="10">10%（税抜額）</option><option value="outside">不課税（立替金等として扱う場合）</option><option value="exempt">非課税</option></select></label>
+            <label>追加作業員（人）<span class="doc-caption">1人 × 5,000円</span><input id="road-workers" type="number" min="0" max="99" step="1" value="0" inputmode="numeric"></label>
+          </div>
+          <fieldset class="road-work"><legend>追加料金</legend><div class="road-checks road-charge-checks">
+            <label><input type="checkbox" id="road-dolly"><span>ドーリー使用 <strong>5,000円</strong></span></label>
+            <label><input type="checkbox" id="road-weather"><span>悪天候 <strong>10,000円</strong></span></label>
+            <label><input type="checkbox" id="road-safety"><span>安全対策 <strong>3,000円</strong></span></label>
+            <label><input type="checkbox" id="road-cleanup"><span>現場清掃 <strong>3,000円</strong></span></label>
+          </div></fieldset>
+          <div class="road-auto-flags">
+            <div><strong>夜間料金（20:00〜08:00）</strong><span id="road-night-result">依頼日時を入力</span></div>
+            <div><strong>日曜・祝日料金</strong><span id="road-holiday-result">依頼日時を入力</span></div>
+          </div>
+          <p class="doc-caption">2026・2027年の祝日・振替休日は自動判定。2028年以降の祝日は公式発表に合わせて確認してください。</p>
+          <label class="road-other-label">日曜・祝日の判定（例外時のみ変更）<select id="road-holidayoverride"><option value="auto">依頼日から自動判定</option><option value="yes">加算する</option><option value="no">加算しない</option></select></label>
+          <div class="doc-grid road-special">
+            <label>特殊作業の名称<input id="road-specialname" maxlength="80" placeholder="例：クレーン作業"></label>
+            <label>特殊作業料金（税抜・円）<input id="road-specialprice" type="number" min="0" max="99999999" step="1" inputmode="numeric" value="0"></label>
+          </div>
+        </section>
+        <section class="doc-card"><h2>自動計算された明細</h2><div id="road-generated" class="road-generated"><div><span>基本料金<small>1 式 × ¥20,000／10%</small></span><strong>¥20,000</strong></div></div></section>
+        <section class="doc-card">
+          <div class="doc-card-heading"><h2>その他の追加明細（任意）</h2><span class="doc-caption">単価は税抜</span></div>
+          <div class="doc-line-heading" aria-hidden="true"><span>作業・商品名</span><span>数量</span><span>単位</span><span>単価（円）</span><span>税区分</span><span>金額（円）</span><span></span></div>
+          <div id="doc-lines"></div>
+          <div class="doc-add"><button type="button" class="btn outline" id="doc-add-line">＋ 明細を追加</button></div>
+          <p class="doc-caption">必要に応じてその他の料金や値引きを入力してください。消費税は税率別に1円未満切り捨て。</p>
+        </section>
+        <section class="doc-card">
+          <h2>お支払い・備考</h2>
+          <div class="doc-grid">
+            <label class="doc-wide">お支払い方法・振込先（任意）<textarea id="doc-payment" maxlength="230" rows="3" placeholder="お支払い方法を入力"></textarea></label>
+            <label class="doc-wide">備考（任意）<textarea id="doc-notes" maxlength="300" rows="3" placeholder="作業条件・注意事項など"></textarea></label>
+          </div>
+        </section>
+        <section class="doc-card doc-draft"><h2>下書き</h2><p class="doc-caption">この端末だけに保存されます。共有端末では使用後に削除してください。</p><div class="doc-draft-buttons"><button type="button" class="btn outline" id="doc-draft-save">下書きを保存</button><button type="button" class="btn outline" id="doc-draft-load">読み込む</button><button type="button" class="btn subtle" id="doc-draft-clear">下書きを削除</button></div><p id="doc-draft-status" role="status" aria-live="polite" class="doc-caption"></p></section>
+      </div>
+      <aside class="doc-summary doc-card">
+        <h2 id="doc-summary-heading">お見積金額</h2>
+        <p class="doc-total" id="doc-total">¥22,000</p>
+        <p class="doc-caption">税込合計</p>
+        <div class="doc-summary-rows" id="doc-summary-rows"><div class="doc-summary-row"><span>税抜小計</span><span>¥20,000</span></div><div class="doc-summary-row"><span>10% 対象</span><span>¥20,000</span></div><div class="doc-summary-row"><span>消費税 10%</span><span>¥2,000</span></div><div class="doc-summary-row doc-sum-strong"><span>税込合計</span><span>¥22,000</span></div></div>
+        <div class="doc-issuer"><strong>ONE DREAM</strong><span>宮城県登米市南方町峯38番地</span><span>090-1932-1763</span><span>登録番号：T3810769844112</span></div>
+        <button type="submit" class="btn loc-primary doc-create" id="doc-create">PDFを作成・確認</button>
+        <p id="doc-status" role="status" aria-live="polite" class="doc-status"></p>
+        <p class="doc-caption">書類の内容はこの端末上で処理します。発行後はPDFを保存してください。</p>
+      </aside>
+    </form>
+    <section class="doc-output" id="doc-output" hidden>
+      <div class="doc-output-header"><div><p class="section-kicker">PDF PREVIEW</p><h2 id="doc-output-title">書類の確認</h2><p id="doc-output-details"></p></div><button type="button" class="btn outline" id="doc-edit">入力内容に戻る</button></div>
+      <div class="doc-actions"><button type="button" class="btn loc-primary" id="doc-download">PDFを保存</button><button type="button" class="btn outline" id="doc-share">PDFを共有（LINE・メール等）</button><button type="button" class="btn outline" id="doc-print">印刷</button><button type="button" class="btn outline" id="doc-convert">この見積書から請求書を作成</button></div>
+      <p role="status" aria-live="polite" id="doc-share-status" class="doc-status"></p>
+      <div id="doc-preview" class="doc-preview"></div>
+      <p class="doc-caption">PDFを保存せずにページを閉じると、作成した書類は失われます。送信先は共有する際にご確認ください。</p>
+    </section>
+  </div>
+</main>
+<div id="doc-print-pages" aria-hidden="true"></div>
+<script src="/one-dream/staff/assets/documents.js" defer></script>
+<footer class="staff-footer">ONE DREAM　スタッフ専用・端末内で書類作成</footer>
+</body>
+</html>

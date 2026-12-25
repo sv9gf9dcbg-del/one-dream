@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>車両売買契約書｜ONE DREAM 業務用書類</title>
+<link rel="stylesheet" href="/one-dream/assets/style.css">
+<link rel="stylesheet" href="/one-dream/staff/assets/staff.css">
+<link rel="icon" href="/one-dream/assets/road-logo.png">
+<link rel="stylesheet" href="/one-dream/staff/assets/garden.css">
+<script src="/one-dream/staff/assets/staff-gate.js"></script>
+</head>
+<body data-doc-mode="purchase">
+<header class="staff-header">
+  <div class="staff-head-inner">
+    <a class="staff-brand" href="/one-dream/staff/" aria-label="ONE DREAM 業務用ホーム"><span class="brand-wordmark"><img src="/one-dream/assets/road-logo.png" alt="ONE DREAM"></span></a>
+    <span class="staff-label">業務用書類</span>
+    <button type="button" class="staff-lock" id="staff-lock">ロック</button>
+  </div>
+  <nav class="staff-tabs" aria-label="書類作成メニュー">
+    <a href="/one-dream/staff/">ロードサービス</a>
+    <a href="/one-dream/staff/garden/">草刈り・防草シート</a>
+    <a href="/one-dream/staff/other/">その他の見積り</a>
+    <a href="/one-dream/staff/purchase/" aria-current="page">車両買取契約</a>
+  </nav>
+</header>
+<main class="doc-workspace">
+  <div class="wrap doc-shell">
+    <div class="doc-intro"><h1>車両買取 売買契約書</h1><p>売主（お客様）からONE DREAMが車両を買い取る際の契約内容を記録します。</p></div>
+    <form id="purchase-form" class="doc-editor">
+      <div class="doc-fields">
+        <section class="doc-card"><div class="doc-card-heading"><h2>契約情報・売主</h2><span class="doc-company">ONE DREAM</span></div><div class="doc-grid">
+          <label>契約番号<input id="p-number" required maxlength="40"></label><label>契約日<input id="p-date" type="date" required></label>
+          <label class="doc-wide">売主氏名・法人名 <span class="doc-required">必須</span><input id="p-seller" required maxlength="80"></label>
+          <label class="doc-wide">売主住所 <span class="doc-required">必須</span><input id="p-address" required maxlength="160"></label>
+          <label>電話番号<input id="p-phone" type="tel" maxlength="30"></label><label>車検証上の所有者名<input id="p-owner" required maxlength="80"></label>
+          <label class="doc-wide">売却権限の確認<select id="p-authority" required><option value="">選択してください</option><option>売主本人が所有者で売却権限を確認済み</option><option>所有者の同意・売却権限を確認済み</option></select></label>
+        </div><p class="doc-caption">ローン会社など別名義の場合は、所有者の同意・所有権解除の必要書類を必ず確認してください。</p></section>
+        <section class="doc-card"><h2>車両情報</h2><div class="doc-grid">
+          <label>メーカー・車名<input id="p-car" required maxlength="80" placeholder="例：トヨタ プリウス"></label><label>型式<input id="p-model" maxlength="45"></label>
+          <label>車両登録番号<input id="p-plate" maxlength="35" placeholder="未登録の場合は「なし」"></label><label>車台番号 <span class="doc-required">必須</span><input id="p-vin" required maxlength="60"></label>
+          <label>初度登録年月<input id="p-first" type="month"></label><label>走行距離（km）<input id="p-mileage" type="number" min="0" max="9999999" step="1" inputmode="numeric"></label>
+          <label>車検有効期限<input id="p-inspection" type="date"></label><label>修復歴<select id="p-history"><option>不明</option><option>なし（申告）</option><option>あり（申告）</option></select></label>
+          <label class="doc-wide">車両状態・事故歴・不具合等<textarea id="p-condition" maxlength="340" rows="3" placeholder="現状・故障箇所・付属品等"></textarea></label>
+        </div></section>
+        <section class="doc-card"><h2>売買代金・引渡し条件</h2><div class="doc-grid">
+          <label>買取金額（総額・円） <span class="doc-required">必須</span><input id="p-price" type="number" min="0" max="999999999" step="1" required inputmode="numeric"></label><label>支払方法<select id="p-method"><option>現金</option><option>銀行振込</option><option>その他（特約欄へ記入）</option></select></label>
+          <label>支払期日<input id="p-paymentdate" type="date" required></label><label>車両引渡日<input id="p-handover" type="date" required></label>
+          <label class="doc-wide">引渡場所<input id="p-place" maxlength="130" required></label>
+          <label>名義変更・抹消登録の担当<select id="p-transfer" required><option value="">選択してください</option><option>買主（ONE DREAM）</option><option>売主</option><option>別途合意（特約欄に記入）</option></select></label>
+          <label>手続き予定日（任意）<input id="p-transferdate" type="date"></label>
+          <label class="doc-wide">車検証・譲渡証明書・鍵等の引渡条件<textarea id="p-papers" maxlength="250" rows="3" placeholder="引き渡す書類、鍵、必要書類の準備など"></textarea></label>
+          <label class="doc-wide">特約・その他合意事項<textarea id="p-terms" maxlength="450" rows="4" placeholder="リサイクル預託金、税金、費用の負担、不具合、キャンセル等の取り決めがある場合に記載"></textarea></label>
+        </div><p class="doc-caption">実際に合意した条件を記入してください。契約書は名義変更・抹消登録に必要な公的書類の代わりにはなりません。</p></section>
+        <section class="doc-card"><h2>当事者の署名</h2><p>印刷して署名する場合は空欄のまま、端末で署名する場合は内容を確認した売主・買主ご本人が署名してください。</p>
+          <div class="purchase-signatures">
+            <div><div class="purchase-sign-title"><strong>売主（お客様）</strong><button type="button" data-clear="seller" class="btn outline">消去</button></div><canvas id="p-sign-seller" width="900" height="260" aria-label="売主の手書き署名欄"></canvas><p id="p-sign-seller-status" class="doc-caption">未署名</p></div>
+            <div><div class="purchase-sign-title"><strong>買主（ONE DREAM）</strong><button type="button" data-clear="buyer" class="btn outline">消去</button></div><canvas id="p-sign-buyer" width="900" height="260" aria-label="買主の手書き署名欄"></canvas><p id="p-sign-buyer-status" class="doc-caption">未署名</p></div>
+          </div>
+          <label class="purchase-agree"><input type="checkbox" id="p-agree">双方が入力した契約内容を確認し、署名済み契約書として発行する</label>
+          <p class="doc-caption">署名と確認が揃わない場合は「署名前・確認用」と明記して出力します。</p>
+        </section>
+      </div>
+      <aside class="doc-summary doc-card"><h2>買取金額</h2><p class="doc-total" id="p-total">¥0</p><p class="doc-caption">合意する売買代金の総額</p><div class="doc-issuer"><strong>買主　ONE DREAM</strong><span>佐藤 一夢</span><span>宮城県登米市南方町峯38番地</span><span>090-1932-1763</span><span>古物商許可番号：221160000730</span></div><button type="submit" class="btn loc-primary doc-create" id="p-create">契約書PDFを作成・確認</button><p id="p-status" class="doc-status" role="status" aria-live="polite"></p><p class="doc-caption">発行前に内容を確認してください。署名を含む書類は端末で処理します。</p></aside>
+    </form>
+    <section id="p-output" class="doc-output" hidden><div class="doc-output-header"><div><h2 id="p-output-title">契約書の確認</h2><p id="p-output-info"></p></div><button type="button" id="p-edit" class="btn outline">入力内容に戻る</button></div><div class="doc-actions"><button type="button" id="p-download" class="btn loc-primary">PDFを保存</button><button type="button" id="p-share" class="btn outline">PDFを共有（LINE・メール等）</button><button type="button" id="p-print" class="btn outline">印刷</button></div><p id="p-share-status" class="doc-status" role="status" aria-live="polite"></p><div id="p-preview" class="doc-preview"></div><p class="doc-caption">PDFは端末に保存して保管してください。サーバーには保管されません。</p></section>
+  </div>
+</main>
+<div id="doc-print-pages" aria-hidden="true"></div>
+<script src="/one-dream/staff/assets/purchase.js" defer></script>
+<footer class="staff-footer">ONE DREAM　スタッフ専用・端末内で書類作成</footer>
+</body>
+</html>

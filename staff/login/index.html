@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>業務用ログイン｜ONE DREAM 業務用書類</title>
+<link rel="stylesheet" href="/one-dream/assets/style.css">
+<link rel="stylesheet" href="/one-dream/staff/assets/staff.css">
+<link rel="icon" href="/one-dream/assets/road-logo.png">
+<link rel="stylesheet" href="/one-dream/staff/assets/garden.css">
+</head>
+<body data-doc-mode="login">
+<header class="staff-header">
+  <div class="staff-head-inner">
+    <a class="staff-brand" href="/one-dream/staff/" aria-label="ONE DREAM 業務用ホーム"><span class="brand-wordmark"><img src="/one-dream/assets/road-logo.png" alt="ONE DREAM"></span></a>
+    <span class="staff-label">業務用書類</span>
+    <button type="button" class="staff-lock" id="staff-lock">ロック</button>
+  </div>
+  <nav class="staff-tabs" aria-label="書類作成メニュー">
+    <a href="/one-dream/staff/">ロードサービス</a>
+    <a href="/one-dream/staff/garden/">草刈り・防草シート</a>
+    <a href="/one-dream/staff/other/">その他の見積り</a>
+    <a href="/one-dream/staff/purchase/">車両買取契約</a>
+  </nav>
+</header>
+<main class="login-workspace">
+  <section class="login-card">
+    <p class="garden-eyebrow">ONE DREAM</p>
+    <h1 id="login-heading">暗証番号の初回設定</h1>
+    <p id="login-description">この端末で利用する暗証番号を設定してください。</p>
+    <form class="login-form" id="login-form">
+      <label>暗証番号（4〜8桁）<input type="password" id="login-pin" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" required placeholder="••••"></label>
+      <label id="login-confirm-label">暗証番号（確認）<input type="password" id="login-confirm" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" autocomplete="off" placeholder="••••" required></label>
+      <button type="submit" class="g-btn g-primary" id="login-submit">設定して見積り画面へ</button>
+      <p id="login-status" class="login-status" aria-live="polite"></p>
+    </form>
+    <button type="button" id="login-reset" class="login-reset" hidden>暗証番号を忘れた場合（再設定）</button>
+    <p class="login-note">ONE DREAM スタッフ専用ページです。暗証番号はこの端末にだけ保存されます。</p>
+    <a class="login-back" href="/one-dream/">ホームページへ戻る</a>
+  </section>
+</main>
+<script src="/one-dream/staff/assets/staff-login.js" defer></script>
+<footer class="staff-footer">ONE DREAM　スタッフ専用・端末内で書類作成</footer>
+</body>
+</html>

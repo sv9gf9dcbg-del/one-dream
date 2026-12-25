@@ -1,0 +1,71 @@
+.staff-header { background: white; border-bottom: 1px solid rgb(219, 225, 219); position: sticky; top: 0px; z-index: 20; }
+.staff-head-inner, .staff-tabs { max-width: 1200px; margin: auto; padding: 13px 24px; display: flex; align-items: center; gap: 14px; }
+.staff-brand { display: flex; align-items: center; max-width: 195px; }
+.staff-brand .brand-wordmark { display: block; width: 195px; height: 24px; overflow: hidden; position: relative; }
+.staff-brand .brand-wordmark img { width: 218px; height: auto; max-width: none; position: absolute; left: -12px; top: -103px; }
+.staff-label { font-size: 13px; font-weight: 700; padding: 4px 9px; border-left: 1px solid rgb(186, 198, 188); color: rgb(82, 97, 88); }
+.staff-tabs { padding: 0px 24px; gap: 8px; overflow: auto; scrollbar-width: thin; }
+.staff-tabs a { display: block; flex-shrink: 0; color: rgb(82, 97, 88); padding: 12px 15px; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 750; text-decoration: none; }
+.staff-tabs a[aria-current="page"] { border-color: rgb(188, 27, 38); color: rgb(173, 25, 36); }
+.staff-footer { background: rgb(24, 37, 29); color: rgb(218, 226, 219); text-align: center; padding: 24px; font-size: 13px; }
+.staff-header ~ .doc-workspace { padding: 26px 0px 52px; }
+.doc-workspace .doc-shell { max-width: 1230px; }
+.doc-intro h1 { line-height: 1.25; }
+.doc-summary { top: 113px; }
+.doc-workspace [hidden] { display: none !important; }
+.road-fields .doc-grid label { gap: 7px; }
+.road-work { margin: 20px 0px 0px; padding: 12px 0px 0px; border-width: 1px 0px 0px; border-style: solid none none; border-color: rgb(220, 226, 220) currentcolor currentcolor; border-image: none; }
+.road-work legend { font-weight: 750; font-size: 16px; padding: 0px 8px 0px 0px; }
+.road-checks { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 7px; }
+.road-checks label { padding: 10px 9px; border: 1px solid rgb(203, 214, 205); background: rgb(248, 250, 248); border-radius: 7px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 15px; line-height: 1.35; min-height: 48px; }
+.road-checks label:has(input:checked) { background: rgb(232, 242, 233); border-color: rgb(111, 154, 119); color: rgb(23, 71, 42); }
+.road-checks input { flex-shrink: 0; accent-color: rgb(34, 99, 55); width: 18px !important; height: 18px !important; min-height: initial !important; padding: 0px !important; }
+.road-other-label { display: flex; flex-direction: column; gap: 7px; font-weight: 700; font-size: 14px; margin-top: 16px; }
+.road-base { display: flex; align-items: center; justify-content: space-between; background: rgb(232, 241, 233); padding: 16px 14px; border-left: 4px solid rgb(36, 92, 54); border-radius: 5px; font-size: 16px; margin-bottom: 18px; }
+.road-base strong { font-variant-numeric: tabular-nums; font-size: 23px; }
+.road-numbers .doc-caption { margin: 0px; font-weight: 400; font-size: 13px; }
+.road-charge-checks { grid-template-columns: 1fr 1fr; }
+.road-charge-checks span { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; justify-content: space-between; width: 100%; }
+.road-charge-checks strong { font-size: 13px; }
+.road-auto-flags { display: grid; gap: 8px; margin: 17px 0px 4px; }
+.road-auto-flags > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgb(241, 244, 241); border: 1px solid rgb(220, 226, 220); padding: 11px; border-radius: 7px; font-size: 14px; }
+.road-auto-flags span { color: rgb(35, 91, 54); font-weight: 800; }
+.road-auto-flags .active { color: rgb(177, 28, 39); }
+.road-special { margin-top: 18px; }
+.road-generated { display: grid; gap: 0px; }
+.road-generated > div { display: grid; grid-template-columns: minmax(0px, 1fr) auto; align-items: center; gap: 15px; border-bottom: 1px solid rgb(226, 232, 226); padding: 10px 1px; font-size: 15px; }
+.road-generated small { display: block; font-size: 12px; color: rgb(86, 99, 90); margin-top: 3px; }
+.road-generated strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.road-generated > div:last-child { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; }
+.doc-line-heading:has(+ #doc-lines:empty) { display: none; }
+.doc-add .btn { font-weight: 700; }
+.doc-workspace .btn { cursor: pointer; }
+.doc-summary .doc-issuer { overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  .staff-head-inner { padding: 10px 15px; }
+  .staff-tabs { padding: 0px 8px; gap: 1px; justify-content: space-between; }
+  .staff-tabs a { font-size: 13px; padding: 11px 7px; }
+  .staff-label { font-size: 12px; }
+  .staff-header ~ .doc-workspace { padding: 18px 0px 38px; }
+  .doc-summary { position: static; }
+  .road-checks { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .road-checks label { font-size: 14px; }
+  .road-charge-checks label { align-items: start; }
+  .road-charge-checks span { display: block; }
+  .road-charge-checks strong { display: block; margin-top: 4px; }
+  .road-auto-flags > div { font-size: 13px; }
+  .doc-grid > label:has(input[type="datetime-local"]) { grid-column: 1 / -1; }
+}
+@media print {
+  body:has(#doc-print-pages img) > .staff-header, body:has(#doc-print-pages img) > .staff-footer { display: none !important; }
+}
+.purchase-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0px; }
+.purchase-sign-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+.purchase-sign-title .btn { padding: 7px 13px; min-height: 36px; font-size: 14px; }
+.purchase-signatures canvas { width: 100%; height: auto; border: 2px solid rgb(186, 200, 188); border-radius: 6px; background: rgb(255, 255, 255); display: block; touch-action: none; }
+.purchase-agree { display: flex; gap: 8px; align-items: flex-start; padding: 12px; background: rgb(240, 245, 240); border: 1px solid rgb(218, 228, 219); border-radius: 7px; font-size: 15px; font-weight: 750; }
+.purchase-agree input { flex: 0 0 auto; accent-color: rgb(36, 94, 54); width: 20px !important; min-height: 0px !important; height: 20px !important; }
+@media (max-width: 600px) {
+  .purchase-signatures { grid-template-columns: 1fr; }
+  .purchase-signatures canvas { height: 120px; }
+}

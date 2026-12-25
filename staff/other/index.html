@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>その他の見積書・請求書｜ONE DREAM 業務用書類</title>
+<link rel="stylesheet" href="/one-dream/assets/style.css">
+<link rel="stylesheet" href="/one-dream/staff/assets/staff.css">
+<link rel="icon" href="/one-dream/assets/road-logo.png">
+<link rel="stylesheet" href="/one-dream/staff/assets/garden.css">
+<script src="/one-dream/staff/assets/staff-gate.js"></script>
+</head>
+<body data-doc-mode="other">
+<header class="staff-header">
+  <div class="staff-head-inner">
+    <a class="staff-brand" href="/one-dream/staff/" aria-label="ONE DREAM 業務用ホーム"><span class="brand-wordmark"><img src="/one-dream/assets/road-logo.png" alt="ONE DREAM"></span></a>
+    <span class="staff-label">業務用書類</span>
+    <button type="button" class="staff-lock" id="staff-lock">ロック</button>
+  </div>
+  <nav class="staff-tabs" aria-label="書類作成メニュー">
+    <a href="/one-dream/staff/">ロードサービス</a>
+    <a href="/one-dream/staff/garden/">草刈り・防草シート</a>
+    <a href="/one-dream/staff/other/" aria-current="page">その他の見積り</a>
+    <a href="/one-dream/staff/purchase/">車両買取契約</a>
+  </nav>
+</header>
+<main class="doc-workspace">
+  <div class="wrap doc-shell">
+    <div class="doc-intro"><h1>その他の見積書・請求書</h1><p>車両整備・地域の作業・その他のサービス向け。自由に明細を入力できます。</p></div>
+    <form id="doc-form" class="doc-editor">
+      <div class="doc-fields">
+        <section class="doc-card">
+          <div class="doc-card-heading"><h2>書類の種類</h2><span class="doc-company">ONE DREAM</span></div>
+          <div class="doc-types" role="group" aria-label="書類の種類"><label><input type="radio" name="doctype" value="quote" checked><span>見積書</span></label><label><input type="radio" name="doctype" value="invoice"><span>請求書</span></label></div>
+          <div class="doc-grid">
+            <label>書類番号<input id="doc-number" maxlength="40" required></label>
+            <label>発行日<input id="doc-date" type="date" required></label>
+            <label>お客様名・会社名 <span class="doc-required">必須</span><input id="doc-customer" maxlength="80" required placeholder="例：山田 太郎"></label>
+            <label>敬称<select id="doc-honorific"><option>様</option><option>御中</option><option value="">なし</option></select></label>
+            <label class="doc-wide">お客様住所（任意）<input id="doc-address" maxlength="120" placeholder="郵便番号・ご住所"></label>
+            <label class="doc-wide">件名・車両情報（任意）<input id="doc-subject" maxlength="100" placeholder="例：ロードサービス／宮城 300 あ 12-34"></label>
+            <label><span id="doc-work-label">作業予定日（任意）</span><input id="doc-workdate" type="date"></label>
+            <label><span id="doc-due-label">見積有効期限（任意）</span><input id="doc-duedate" type="date"></label>
+          </div>
+        </section>
+        <section class="doc-card">
+          <div class="doc-card-heading"><h2>作業・商品明細</h2><span class="doc-caption">単価は税抜</span></div>
+          <div class="doc-line-heading" aria-hidden="true"><span>作業・商品名</span><span>数量</span><span>単位</span><span>単価（円）</span><span>税区分</span><span>金額（円）</span><span></span></div>
+          <div id="doc-lines"></div>
+          <div class="doc-add"><button type="button" class="btn outline" id="doc-add-line">＋ 明細を追加</button><label class="doc-preset-label"><span>作業名から追加</span><select id="doc-preset"><option value="">選択してください</option><optgroup label="ロードサービス"><option>基本料金</option><option>現地出張料</option><option>レッカー搬送</option><option>バッテリー上がり</option><option>パンク修理・スペア交換</option><option>鍵開け</option><option>脱輪・スタック引き出し作業</option><option>夜間加算</option><option>その他作業料</option></optgroup><optgroup label="車両"><option>出張タイヤ交換</option><option>オイル交換</option><option>シートクリーニング</option><option>リビルトハイブリッドバッテリー交換</option><option>ガラス交換</option></optgroup><optgroup label="地域"><option>空き家管理</option><option>草刈り</option><option>防草シート張り</option><option>お墓掃除</option><option>ハウスクリーニング</option></optgroup><option>値引き</option></select></label></div>
+          <p class="doc-caption">値引きはマイナスの単価を入力できます。消費税は税率ごとの税抜合計から計算し、1円未満を切り捨てます。</p>
+        </section>
+        <section class="doc-card">
+          <h2>お支払い・備考</h2>
+          <div class="doc-grid">
+            <label class="doc-wide">お支払い方法・振込先（任意）<textarea id="doc-payment" maxlength="230" rows="3" placeholder="お支払い方法を入力"></textarea></label>
+            <label class="doc-wide">備考（任意）<textarea id="doc-notes" maxlength="300" rows="3" placeholder="作業条件・注意事項など"></textarea></label>
+          </div>
+        </section>
+        <section class="doc-card doc-draft"><h2>下書き</h2><p class="doc-caption">この端末だけに保存されます。共有端末では使用後に削除してください。</p><div class="doc-draft-buttons"><button type="button" class="btn outline" id="doc-draft-save">下書きを保存</button><button type="button" class="btn outline" id="doc-draft-load">読み込む</button><button type="button" class="btn subtle" id="doc-draft-clear">下書きを削除</button></div><p id="doc-draft-status" role="status" aria-live="polite" class="doc-caption"></p></section>
+      </div>
+      <aside class="doc-summary doc-card">
+        <h2 id="doc-summary-heading">お見積金額</h2>
+        <p class="doc-total" id="doc-total">¥0</p>
+        <p class="doc-caption">税込合計</p>
+        <div class="doc-summary-rows" id="doc-summary-rows"></div>
+        <div class="doc-issuer"><strong>ONE DREAM</strong><span>宮城県登米市南方町峯38番地</span><span>090-1932-1763</span><span>登録番号：T3810769844112</span></div>
+        <button type="submit" class="btn loc-primary doc-create" id="doc-create">PDFを作成・確認</button>
+        <p id="doc-status" role="status" aria-live="polite" class="doc-status"></p>
+        <p class="doc-caption">書類の内容はこの端末上で処理します。発行後はPDFを保存してください。</p>
+      </aside>
+    </form>
+    <section class="doc-output" id="doc-output" hidden>
+      <div class="doc-output-header"><div><p class="section-kicker">PDF PREVIEW</p><h2 id="doc-output-title">書類の確認</h2><p id="doc-output-details"></p></div><button type="button" class="btn outline" id="doc-edit">入力内容に戻る</button></div>
+      <div class="doc-actions"><button type="button" class="btn loc-primary" id="doc-download">PDFを保存</button><button type="button" class="btn outline" id="doc-share">PDFを共有（LINE・メール等）</button><button type="button" class="btn outline" id="doc-print">印刷</button><button type="button" class="btn outline" id="doc-convert">この見積書から請求書を作成</button></div>
+      <p role="status" aria-live="polite" id="doc-share-status" class="doc-status"></p>
+      <div id="doc-preview" class="doc-preview"></div>
+      <p class="doc-caption">PDFを保存せずにページを閉じると、作成した書類は失われます。送信先は共有する際にご確認ください。</p>
+    </section>
+  </div>
+</main>
+<div id="doc-print-pages" aria-hidden="true"></div>
+<script src="/one-dream/staff/assets/documents.js" defer></script>
+<footer class="staff-footer">ONE DREAM　スタッフ専用・端末内で書類作成</footer>
+</body>
+</html>
